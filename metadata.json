@@ -1,0 +1,6 @@
+{
+  "name": "Visual Task Factory",
+  "description": "Real-time AI-powered engineering task factory for generating, validating, and packaging reproducible GitHub repository tasks in Harbor v0.25.x format.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - ARTIFACTS_DIR=/app/artifacts
+      - DATABASE_PATH=/app/artifacts/visual_task_factory.db
+    volumes:
+      - ./artifacts:/app/artifacts
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  fastapi-backend:
+    image: python:3.11-slim
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - ARTIFACTS_DIR=/app/artifacts
+      - DATABASE_PATH=/app/artifacts/visual_task_factory.db
+    volumes:
+      - .:/app
+      - /var/run/docker.sock:/var/run/docker.sock
